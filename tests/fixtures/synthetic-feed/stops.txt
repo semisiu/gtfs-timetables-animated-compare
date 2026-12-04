@@ -1,0 +1,4 @@
+stop_id,stop_name,stop_lat,stop_lon
+stop-a,Start,52.000000,21.000000
+stop-b,Middle,52.010000,21.010000
+stop-c,End,52.020000,21.000000

@@ -1,0 +1,34 @@
+{
+  "feed": "synthetic-feed",
+  "tripId": "trip-1",
+  "line": "C1",
+  "serviceDate": "2026-12-04",
+  "timeline": [
+    {
+      "time": "07:59:00",
+      "state": "pre-departure",
+      "atStop": "stop-a",
+      "position": { "lat": 52.0, "lon": 21.0 }
+    },
+    {
+      "time": "08:02:30",
+      "state": "moving",
+      "fromStop": "stop-a",
+      "toStop": "stop-b",
+      "shapeDistance": 1.0,
+      "position": { "lat": 52.005, "lon": 21.005 }
+    },
+    {
+      "time": "08:06:30",
+      "state": "waiting",
+      "atStop": "stop-b",
+      "position": { "lat": 52.01, "lon": 21.01 }
+    },
+    {
+      "time": "08:13:00",
+      "state": "trip-end",
+      "atStop": "stop-c",
+      "position": { "lat": 52.02, "lon": 21.0 }
+    }
+  ]
+}

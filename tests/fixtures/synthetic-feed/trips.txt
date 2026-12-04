@@ -1,0 +1,2 @@
+route_id,service_id,trip_id,shape_id
+curve-line,weekday,trip-1,curve-shape
