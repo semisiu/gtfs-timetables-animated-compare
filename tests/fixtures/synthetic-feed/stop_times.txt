@@ -1,0 +1,4 @@
+trip_id,arrival_time,departure_time,stop_id,stop_sequence,shape_dist_traveled
+trip-1,08:00:00,08:00:00,stop-a,1,0.0
+trip-1,08:05:00,08:08:00,stop-b,2,2.0
+trip-1,08:13:00,08:13:00,stop-c,3,4.0

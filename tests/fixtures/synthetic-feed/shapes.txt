@@ -1,0 +1,6 @@
+shape_id,shape_pt_lat,shape_pt_lon,shape_pt_sequence,shape_dist_traveled
+curve-shape,52.000000,21.000000,1,0.0
+curve-shape,52.005000,21.005000,2,1.0
+curve-shape,52.010000,21.010000,3,2.0
+curve-shape,52.015000,21.005000,4,3.0
+curve-shape,52.020000,21.000000,5,4.0
