@@ -1,7 +1,7 @@
 import { renderApp } from "./app";
 import L from "leaflet";
-import preparedTripJson from "./data/prepared-trip.v1.json";
-import { evaluatePreparedTripAt, FIXED_TEST_TIME_SECONDS, type PreparedTripFile } from "./prepared-trip";
+import preparedTripsJson from "./data/prepared-trips.v1.json";
+import { evaluatePreparedTripsAt, type PreparedTripsFile } from "./prepared-trip";
 import { ReplayClock } from "./replay-clock";
 import "leaflet/dist/leaflet.css";
 import "./style.css";
@@ -14,10 +14,21 @@ if (!app) {
 
 app.innerHTML = renderApp();
 
-const preparedTrip = preparedTripJson as PreparedTripFile;
-const shape = preparedTrip.shape.map((point) => [point.lat, point.lon] as [number, number]);
+const preparedTrips = preparedTripsJson as PreparedTripsFile;
+const allStops = new Map<string, { stopId: string; name: string; lat: number; lon: number }>();
+const tripStart = Math.min(...preparedTrips.trips.map((trip) => trip.stops[0].departureSeconds));
+const tripEnd = Math.max(...preparedTrips.trips.map((trip) => trip.stops.at(-1)!.arrivalSeconds));
+const initialTestTime = Math.min(tripStart + 6 * 60, tripEnd);
+const uniqueShapes = new Map<string, [number, number][]>();
+for (const trip of preparedTrips.trips) {
+  uniqueShapes.set(trip.trip.shapeId, trip.shape.map((point) => [point.lat, point.lon]));
+  for (const stop of trip.stops) {
+    allStops.set(stop.stopId, { stopId: stop.stopId, name: stop.name, lat: stop.lat, lon: stop.lon });
+  }
+}
+const allShapePoints = [...uniqueShapes.values()].flat();
 const map = L.map("map", {
-  center: shape[0],
+  center: allShapePoints[0],
   zoom: 14,
   zoomControl: true,
   attributionControl: true,
@@ -28,9 +39,11 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
 
-const route = L.polyline(shape, { color: "#16745a", weight: 6, opacity: 0.9 }).addTo(map);
-map.fitBounds(route.getBounds(), { padding: [48, 48] });
-for (const stop of preparedTrip.stops) {
+const routeLayers = [...uniqueShapes.values()].map((shape) =>
+  L.polyline(shape, { color: "#16745a", weight: 6, opacity: 0.9 }).addTo(map),
+);
+map.fitBounds(L.featureGroup(routeLayers).getBounds(), { padding: [48, 48] });
+for (const stop of allStops.values()) {
   L.circleMarker([stop.lat, stop.lon], {
     radius: 4,
     color: "#ffffff",
@@ -72,39 +85,43 @@ function toClockTime(seconds: number): string {
   return `${hours}:${minutes}:${remainingSeconds}`;
 }
 
-const tripStart = preparedTrip.stops[0].departureSeconds;
-const tripEnd = preparedTrip.stops.at(-1)!.arrivalSeconds;
 timelineInput.min = String(tripStart);
 timelineInput.max = String(tripEnd);
 const replayClock = new ReplayClock(
-  FIXED_TEST_TIME_SECONDS,
+  initialTestTime,
   tripStart,
   tripEnd,
 );
-let vehicleMarker: L.CircleMarker | undefined;
+const vehicleMarkers = new Map<string, L.CircleMarker>();
 
-function updateVehicle(time: number): void {
-  const frame = evaluatePreparedTripAt(preparedTrip, time);
-  if (!frame.vehicle) {
-    if (vehicleMarker) map.removeLayer(vehicleMarker);
-    vehicleMarker = undefined;
-    return;
-  }
-  if (!vehicleMarker) {
-    vehicleMarker = L.circleMarker([frame.vehicle.lat, frame.vehicle.lon], {
+function updateVehicles(time: number): void {
+  const activeTrips = evaluatePreparedTripsAt(preparedTrips, time);
+  const activeIds = new Set(activeTrips.map(({ tripId }) => tripId));
+  activeTrips.forEach(({ tripId, frame }, index) => {
+    const color = ["#d94f30", "#3769bd", "#8a4ab2", "#cf8c1d"][index % 4];
+    const marker = vehicleMarkers.get(tripId);
+    if (!marker) {
+      vehicleMarkers.set(tripId, L.circleMarker([frame.vehicle!.lat, frame.vehicle!.lon], {
       radius: 8,
       color: "#ffffff",
       weight: 3,
-      fillColor: "#d94f30",
+      fillColor: color,
       fillOpacity: 1,
-    }).addTo(map);
-  } else {
-    vehicleMarker.setLatLng([frame.vehicle.lat, frame.vehicle.lon]);
+      }).bindTooltip(tripId).addTo(map));
+    } else {
+      marker.setLatLng([frame.vehicle!.lat, frame.vehicle!.lon]);
+    }
+  });
+  for (const [tripId, marker] of vehicleMarkers) {
+    if (!activeIds.has(tripId)) {
+      map.removeLayer(marker);
+      vehicleMarkers.delete(tripId);
+    }
   }
 }
 
 function renderTime(time: number): void {
-  updateVehicle(time);
+  updateVehicles(time);
   const displayTime = Math.floor(time);
   timeDisplay.value = toClockTime(displayTime);
   if (document.activeElement !== timelineInput && timelineInput.value !== String(displayTime)) {
@@ -118,13 +135,15 @@ playControl.addEventListener("click", () => replayClock.play(performance.now()))
 pauseControl.addEventListener("click", () => replayClock.pause(performance.now()));
 timelineInput.addEventListener("input", () => {
   const now = performance.now();
-  replayClock.seek(Number(timelineInput.value), now);
+  const time = Number(timelineInput.value);
+  replayClock.seek(time, now);
   renderTime(replayClock.currentTime(now));
 });
 
 function jumpBy(seconds: number): void {
   const now = performance.now();
-  replayClock.seek(replayClock.currentTime(now) + seconds, now);
+  const time = replayClock.currentTime(now) + seconds;
+  replayClock.seek(time, now);
   renderTime(replayClock.currentTime(now));
 }
 
@@ -164,7 +183,8 @@ customSpeedControl.addEventListener("change", () => {
 });
 
 function animationFrame(wallMilliseconds: number): void {
-  renderTime(replayClock.currentTime(wallMilliseconds));
+  const time = replayClock.currentTime(wallMilliseconds);
+  renderTime(time);
   requestAnimationFrame(animationFrame);
 }
 

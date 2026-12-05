@@ -55,13 +55,14 @@ function parseCsv(text, filename) {
   });
 }
 
-async function readTable(feedDir, filename, requiredHeaders) {
+async function readTable(feedDir, filename, requiredHeaders, optional = false) {
   const filePath = path.join(feedDir, filename);
   let text;
   try {
     text = await readFile(filePath, "utf8");
   } catch (error) {
     if (error.code === "ENOENT") {
+      if (optional) return [];
       throw new Error(`Missing required GTFS file: ${filePath}`);
     }
     throw error;
@@ -143,10 +144,13 @@ export function matchStopsToShape(stopRows, shapePoints) {
       }
     }
     firstSegment = bestIndex;
-    const suppliedDistance = Number(shapePoints[bestIndex].shape_dist_traveled);
+    const rawDistance = shapePoints[bestIndex].shape_dist_traveled;
+    const suppliedDistance = rawDistance !== undefined && rawDistance !== null && rawDistance !== ""
+      ? Number(rawDistance)
+      : Number.NaN;
     matched.push({
       ...stop,
-      matchedShapeDistance: Number.isFinite(suppliedDistance) ? suppliedDistance : bestIndex,
+      matchedShapeDistance: Number.isFinite(suppliedDistance) ? suppliedDistance : null,
       matchedShapePointIndex: bestIndex,
     });
   }
@@ -154,11 +158,13 @@ export function matchStopsToShape(stopRows, shapePoints) {
 }
 
 export async function importGtfs(feedDir) {
-  const [stopTimes, shapePoints, trips, stops] = await Promise.all([
+  const [stopTimes, shapePoints, trips, stops, calendars, calendarDates] = await Promise.all([
     readTable(feedDir, "stop_times.txt", ["stop_id", "stop_sequence"]),
     readTable(feedDir, "shapes.txt", ["shape_id", "shape_pt_sequence"]),
     readTable(feedDir, "trips.txt", ["trip_id", "shape_id"]),
     readTable(feedDir, "stops.txt", ["stop_id", "stop_lat", "stop_lon"]),
+    readTable(feedDir, "calendar.txt", ["service_id", "start_date", "end_date"], true),
+    readTable(feedDir, "calendar_dates.txt", ["service_id", "date", "exception_type"], true),
   ]);
 
   stopTimes.sort((a, b) =>
@@ -198,7 +204,7 @@ export async function importGtfs(feedDir) {
     else matchedStopTimes.push(...matchStopsToShape(rows, points));
   }
 
-  return { stopTimes: matchedStopTimes, shapePoints, trips };
+  return { stopTimes: matchedStopTimes, shapePoints, trips, calendars, calendarDates };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

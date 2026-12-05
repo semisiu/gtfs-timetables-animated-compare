@@ -10,6 +10,7 @@ describe("scheduled replay view", () => {
     expect(renderApp()).toContain('id="jump-forward"');
     expect(renderApp()).toContain('id="playback-speed"');
     expect(renderApp()).toContain('value="10">10×</option>');
+    expect(renderApp()).not.toContain("line selector");
   });
 });
 
@@ -69,6 +70,8 @@ describe("matchStopsToShape", () => {
       { stop_lat: "1", stop_lon: "1" },
       { stop_lat: "0", stop_lon: "0" },
     ];
-    expect(matchStopsToShape(stops, shape).map((stop) => stop.matchedShapePointIndex)).toEqual([0, 2, 3]);
+    const matches = matchStopsToShape(stops, shape);
+    expect(matches.map((stop) => stop.matchedShapePointIndex)).toEqual([0, 2, 3]);
+    expect(matches.map((stop) => stop.matchedShapeDistance)).toEqual([null, null, null]);
   });
 });
