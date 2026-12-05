@@ -50,4 +50,32 @@ describe("ReplayClock", () => {
 
     expect(evaluatePreparedTripAt(preparedTrip, clock.currentTime(100)).vehicle).toEqual(expected);
   });
+
+  it("advances ten timetable seconds over two wall seconds at 5×", () => {
+    const clock = new ReplayClock(FIXED_TEST_TIME_SECONDS, 54_060, 56_160);
+    clock.setSpeed(5, 0);
+    clock.play(0);
+
+    expect(clock.currentTime(2_000)).toBe(FIXED_TEST_TIME_SECONDS + 10);
+  });
+
+  it("does not move the playhead when speed changes by itself", () => {
+    const clock = new ReplayClock(FIXED_TEST_TIME_SECONDS, 54_060, 56_160);
+    const timeBefore = clock.currentTime(1_000);
+
+    clock.setSpeed(5, 1_000);
+
+    expect(clock.currentTime(1_000)).toBe(timeBefore);
+
+    clock.play(2_000);
+    const playingTimeBefore = clock.currentTime(3_000);
+    clock.setSpeed(2, 3_000);
+    expect(clock.currentTime(3_000)).toBe(playingTimeBefore);
+    expect(clock.currentTime(4_000)).toBe(playingTimeBefore + 2);
+  });
+
+  it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])("rejects invalid speed %s", (speed) => {
+    const clock = new ReplayClock(FIXED_TEST_TIME_SECONDS, 54_060, 56_160);
+    expect(() => clock.setSpeed(speed, 0)).toThrow("Playback speed must be a positive finite number");
+  });
 });

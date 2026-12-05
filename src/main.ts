@@ -46,7 +46,12 @@ const playButton = document.querySelector<HTMLButtonElement>("#play-replay");
 const pauseButton = document.querySelector<HTMLButtonElement>("#pause-replay");
 const jumpBackButton = document.querySelector<HTMLButtonElement>("#jump-back");
 const jumpForwardButton = document.querySelector<HTMLButtonElement>("#jump-forward");
-if (!timeline || !replayTimeDisplay || !playButton || !pauseButton || !jumpBackButton || !jumpForwardButton) {
+const speedSelect = document.querySelector<HTMLSelectElement>("#playback-speed");
+const customSpeedWrap = document.querySelector<HTMLLabelElement>("#custom-speed-wrap");
+const customSpeedInput = document.querySelector<HTMLInputElement>("#custom-speed");
+const speedReadout = document.querySelector<HTMLOutputElement>("#speed-readout");
+if (!timeline || !replayTimeDisplay || !playButton || !pauseButton || !jumpBackButton || !jumpForwardButton ||
+    !speedSelect || !customSpeedWrap || !customSpeedInput || !speedReadout) {
   throw new Error("Replay controls were not rendered");
 }
 const timelineInput = timeline;
@@ -55,6 +60,10 @@ const playControl = playButton;
 const pauseControl = pauseButton;
 const jumpBackControl = jumpBackButton;
 const jumpForwardControl = jumpForwardButton;
+const speedControl = speedSelect;
+const customSpeedContainer = customSpeedWrap;
+const customSpeedControl = customSpeedInput;
+const speedDisplay = speedReadout;
 
 function toClockTime(seconds: number): string {
   const hours = Math.floor(seconds / 3600).toString().padStart(2, "0");
@@ -121,6 +130,38 @@ function jumpBy(seconds: number): void {
 
 jumpBackControl.addEventListener("click", () => jumpBy(-300));
 jumpForwardControl.addEventListener("click", () => jumpBy(300));
+
+function applySpeed(speed: number): boolean {
+  const now = performance.now();
+  try {
+    replayClock.setSpeed(speed, now);
+    speedDisplay.value = `${speed}×`;
+    renderTime(replayClock.currentTime(now));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+speedControl.addEventListener("change", () => {
+  const isCustom = speedControl.value === "custom";
+  customSpeedContainer.hidden = !isCustom;
+  if (!isCustom) applySpeed(Number(speedControl.value));
+});
+
+customSpeedControl.addEventListener("input", () => customSpeedControl.setCustomValidity(""));
+customSpeedControl.addEventListener("change", () => {
+  const speed = Number(customSpeedControl.value);
+  if (!Number.isFinite(speed) || speed <= 0) {
+    customSpeedControl.setCustomValidity("Enter a speed greater than zero.");
+    customSpeedControl.reportValidity();
+    return;
+  }
+  if (!applySpeed(speed)) {
+    customSpeedControl.setCustomValidity("Enter a speed greater than zero.");
+    customSpeedControl.reportValidity();
+  }
+});
 
 function animationFrame(wallMilliseconds: number): void {
   renderTime(replayClock.currentTime(wallMilliseconds));

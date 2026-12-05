@@ -16,6 +16,20 @@ export function renderApp(): string {
           <button id="jump-back" type="button">−5 min</button>
           <button id="jump-forward" type="button">+5 min</button>
         </div>
+        <div class="speed-controls">
+          <label for="playback-speed">Playback speed</label>
+          <select id="playback-speed">
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="5">5×</option>
+            <option value="10">10×</option>
+            <option value="custom">Custom…</option>
+          </select>
+          <label id="custom-speed-wrap" for="custom-speed" hidden>Custom speed (×)
+            <input id="custom-speed" type="number" min="0" step="any" placeholder="e.g. 1.5" />
+          </label>
+          <output id="speed-readout" aria-live="polite">1×</output>
+        </div>
       </header>
     </main>
   `;

@@ -8,6 +8,8 @@ describe("scheduled replay view", () => {
     expect(renderApp()).toContain('id="replay-timeline"');
     expect(renderApp()).toContain('id="jump-back"');
     expect(renderApp()).toContain('id="jump-forward"');
+    expect(renderApp()).toContain('id="playback-speed"');
+    expect(renderApp()).toContain('value="10">10×</option>');
   });
 });
 
