@@ -75,6 +75,31 @@ async function readTable(feedDir, filename, requiredHeaders) {
   return parseCsv(text, filename);
 }
 
+/** Return the service IDs active on a YYYYMMDD or YYYY-MM-DD service date. */
+export function resolveActiveServiceIds(serviceDate, calendars = [], calendarDates = []) {
+  const date = serviceDate.replaceAll("-", "");
+  if (!/^\d{8}$/.test(date)) throw new Error(`Invalid service date: ${serviceDate}`);
+  const year = Number(date.slice(0, 4));
+  const month = Number(date.slice(4, 6));
+  const day = Number(date.slice(6, 8));
+  const parsedDate = new Date(Date.UTC(year, month - 1, day));
+  if (parsedDate.getUTCFullYear() !== year || parsedDate.getUTCMonth() !== month - 1 || parsedDate.getUTCDate() !== day) {
+    throw new Error(`Invalid service date: ${serviceDate}`);
+  }
+
+  const weekday = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"][parsedDate.getUTCDay()];
+  const active = new Set(calendars.filter((calendar) =>
+    calendar.start_date <= date && date <= calendar.end_date && calendar[weekday] === "1",
+  ).map((calendar) => calendar.service_id));
+
+  for (const exception of calendarDates) {
+    if (exception.date !== date) continue;
+    if (exception.exception_type === "1") active.add(exception.service_id);
+    else if (exception.exception_type === "2") active.delete(exception.service_id);
+  }
+  return [...active].sort();
+}
+
 export async function importGtfs(feedDir) {
   const [stopTimes, shapePoints] = await Promise.all([
     readTable(feedDir, "stop_times.txt", ["stop_id", "stop_sequence"]),
