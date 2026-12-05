@@ -53,7 +53,11 @@ export function evaluateTripAt(time: number, stops: TripStop[], shape: ShapePoin
     const from = stops[index];
     const to = stops[index + 1];
     if (time < from.departure) {
-      return { state: "waiting", vehicle: { lat: from.lat, lon: from.lon }, visibleStops };
+      return {
+        state: "waiting",
+        vehicle: { lat: from.lat, lon: from.lon },
+        visibleStops,
+      };
     }
     if (time < to.arrival) {
       const progress = (time - from.departure) / (to.arrival - from.departure);
@@ -61,7 +65,11 @@ export function evaluateTripAt(time: number, stops: TripStop[], shape: ShapePoin
       return { state: "moving", vehicle: positionAtDistance(shape, distance), visibleStops };
     }
     if (time < to.departure) {
-      return { state: "waiting", vehicle: { lat: to.lat, lon: to.lon }, visibleStops };
+      return {
+        state: "waiting",
+        vehicle: { lat: to.lat, lon: to.lon },
+        visibleStops,
+      };
     }
   }
   return { state: "outside", vehicle: null, visibleStops };

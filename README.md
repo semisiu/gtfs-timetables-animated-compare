@@ -35,13 +35,14 @@ The importer reads the local GTFS text tables, orders stop times by trip and
 stop sequence, and prepares shape points and stop positions. ZIP parsing and
 shape preparation stay offline.
 
-Export the bundled fixture as a small versioned replay data file:
+Export the bundled fixture as a small versioned replay data file containing
+both overlapping trips for its fixed service date:
 
 ```sh
 npm run export:fixture
 ```
 
-This writes `src/data/prepared-trip.v1.json`. Its service date is fixed by the
+This writes `src/data/prepared-trips.v1.json`. Its service date is fixed by the
 fixture; export does not depend on the machine clock or local time zone.
 
 ## Tests and production build

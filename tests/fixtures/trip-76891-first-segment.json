@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "serviceDate": "2026-12-03",
+  "trip": {
+    "tripId": "76891",
+    "routeId": "1_25",
+    "serviceId": "100001",
+    "shapeId": "5"
+  },
+  "stops": [
+    {
+      "stopId": "12904",
+      "name": "Kolankowskiego",
+      "sequence": 1,
+      "arrivalSeconds": 25740,
+      "departureSeconds": 25740,
+      "shapeDistance": 0,
+      "lat": 53.0286325165866,
+      "lon": 18.6918653547764
+    },
+    {
+      "stopId": "12802",
+      "name": "Witosa",
+      "sequence": 2,
+      "arrivalSeconds": 25860,
+      "departureSeconds": 25860,
+      "shapeDistance": 24,
+      "lat": 53.025673,
+      "lon": 18.687454
+    }
+  ],
+  "shape": [
+    { "lat": 53.0286325165866, "lon": 18.6918653547764, "distance": null },
+    { "lat": 53.0286510674971, "lon": 18.6919498443604, "distance": null },
+    { "lat": 53.0286591331079, "lon": 18.6921013891697, "distance": null },
+    { "lat": 53.028677684007, "lon": 18.6922368407249, "distance": null },
+    { "lat": 53.0287938285849, "lon": 18.6921671032906, "distance": null },
+    { "lat": 53.0288172187746, "lon": 18.6921456456184, "distance": null },
+    { "lat": 53.0287155923411, "lon": 18.6916145682335, "distance": null },
+    { "lat": 53.0285760572447, "lon": 18.6908783018589, "distance": null },
+    { "lat": 53.0283042448069, "lon": 18.6894674599171, "distance": null },
+    { "lat": 53.0280558212587, "lon": 18.6881679296494, "distance": null },
+    { "lat": 53.0280203320636, "lon": 18.6880002915859, "distance": null },
+    { "lat": 53.0278904736235, "lon": 18.687741458416, "distance": null },
+    { "lat": 53.0277888450063, "lon": 18.6876556277275, "distance": null },
+    { "lat": 53.0276694714041, "lon": 18.6875939369202, "distance": null },
+    { "lat": 53.0275872002157, "lon": 18.6875885725021, "distance": null },
+    { "lat": 53.027387167652, "lon": 18.6876207590103, "distance": null },
+    { "lat": 53.0273419988802, "lon": 18.6875885725021, "distance": null },
+    { "lat": 53.0273000564069, "lon": 18.6875161528587, "distance": null },
+    { "lat": 53.0272097186336, "lon": 18.6872291564941, "distance": null },
+    { "lat": 53.0271742287423, "lon": 18.6871433258057, "distance": null },
+    { "lat": 53.0271226070301, "lon": 18.6869984865189, "distance": null },
+    { "lat": 53.0270677588932, "lon": 18.6868590116501, "distance": null },
+    { "lat": 53.0263547267667, "lon": 18.6871942877769, "distance": null },
+    { "lat": 53.0259982062833, "lon": 18.68737667799, "distance": null },
+    { "lat": 53.025673, "lon": 18.687454, "distance": null }
+  ]
+}
