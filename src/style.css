@@ -57,6 +57,24 @@ h1 {
   line-height: 1.05;
 }
 
+.test-time-label {
+  display: block;
+  margin-top: 1rem;
+  color: #52616c;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.test-time {
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #cbd4d8;
+  border-radius: 0.4rem;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
 .map .leaflet-control-attribution {
   background: rgb(255 255 255 / 88%);
 }
