@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "import:gtfs": "node scripts/import-gtfs.mjs",
+    "export:fixture": "node scripts/export-fixture.mjs",
     "test": "vitest run",
     "build": "tsc -b && vite build"
   },

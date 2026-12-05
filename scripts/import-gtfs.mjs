@@ -182,7 +182,12 @@ export async function importGtfs(feedDir) {
   for (const stopTime of stopTimes) {
     const rows = stopRowsByTrip.get(stopTime.trip_id) ?? [];
     const stop = stopsById.get(stopTime.stop_id);
-    rows.push({ ...stopTime, stop_lat: stop?.stop_lat, stop_lon: stop?.stop_lon });
+    rows.push({
+      ...stopTime,
+      stop_name: stop?.stop_name,
+      stop_lat: stop?.stop_lat,
+      stop_lon: stop?.stop_lon,
+    });
     stopRowsByTrip.set(stopTime.trip_id, rows);
   }
   const matchedStopTimes = [];
@@ -193,7 +198,7 @@ export async function importGtfs(feedDir) {
     else matchedStopTimes.push(...matchStopsToShape(rows, points));
   }
 
-  return { stopTimes: matchedStopTimes, shapePoints };
+  return { stopTimes: matchedStopTimes, shapePoints, trips };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
