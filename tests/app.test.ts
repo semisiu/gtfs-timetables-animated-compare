@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { renderApp } from "../src/app";
 import { matchStopsToShape, resolveActiveServiceIds } from "../scripts/import-gtfs.mjs";
 
-describe("welcome page", () => {
-  it("shows the public transport timetable player title", () => {
-    expect(renderApp()).toContain("<h1>Public Transport Timetable Player</h1>");
+describe("scheduled replay view", () => {
+  it("shows the scheduled replay label and fixed test time control", () => {
+    expect(renderApp()).toContain("<h1>Scheduled replay</h1>");
+    expect(renderApp()).toContain('id="test-time"');
   });
 });
 
