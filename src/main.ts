@@ -2,6 +2,7 @@ import { renderApp } from "./app";
 import L from "leaflet";
 import preparedTripJson from "./data/prepared-trip.v1.json";
 import { evaluatePreparedTripAt, FIXED_TEST_TIME_SECONDS, type PreparedTripFile } from "./prepared-trip";
+import { ReplayClock } from "./replay-clock";
 import "leaflet/dist/leaflet.css";
 import "./style.css";
 
@@ -29,9 +30,24 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 
 const route = L.polyline(shape, { color: "#16745a", weight: 6, opacity: 0.9 }).addTo(map);
 map.fitBounds(route.getBounds(), { padding: [48, 48] });
+for (const stop of preparedTrip.stops) {
+  L.circleMarker([stop.lat, stop.lon], {
+    radius: 4,
+    color: "#ffffff",
+    weight: 2,
+    fillColor: "#16745a",
+    fillOpacity: 1,
+  }).bindTooltip(stop.name).addTo(map);
+}
 
 const testTimeInput = document.querySelector<HTMLInputElement>("#test-time");
 if (!testTimeInput) throw new Error("Test time input was not rendered");
+const playButton = document.querySelector<HTMLButtonElement>("#play-replay");
+const pauseButton = document.querySelector<HTMLButtonElement>("#pause-replay");
+if (!playButton || !pauseButton) throw new Error("Playback controls were not rendered");
+const timeInput = testTimeInput;
+const playControl = playButton;
+const pauseControl = pauseButton;
 
 function toClockTime(seconds: number): string {
   const hours = Math.floor(seconds / 3600).toString().padStart(2, "0");
@@ -46,7 +62,12 @@ function fromClockTime(value: string): number | null {
   return Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]);
 }
 
-testTimeInput.value = toClockTime(FIXED_TEST_TIME_SECONDS);
+timeInput.value = toClockTime(FIXED_TEST_TIME_SECONDS);
+const replayClock = new ReplayClock(
+  FIXED_TEST_TIME_SECONDS,
+  preparedTrip.stops[0].departureSeconds,
+  preparedTrip.stops.at(-1)!.arrivalSeconds,
+);
 let vehicleMarker: L.CircleMarker | undefined;
 
 function updateVehicle(time: number): void {
@@ -69,8 +90,26 @@ function updateVehicle(time: number): void {
   }
 }
 
-updateVehicle(FIXED_TEST_TIME_SECONDS);
-testTimeInput.addEventListener("input", () => {
-  const time = fromClockTime(testTimeInput.value);
-  if (time !== null) updateVehicle(time);
+function renderTime(time: number): void {
+  updateVehicle(time);
+  const displayTime = toClockTime(Math.floor(time));
+  if (document.activeElement !== timeInput && timeInput.value !== displayTime) {
+    timeInput.value = displayTime;
+  }
+  playControl.disabled = replayClock.isPlaying;
+  pauseControl.disabled = !replayClock.isPlaying;
+}
+
+playControl.addEventListener("click", () => replayClock.play(performance.now()));
+pauseControl.addEventListener("click", () => replayClock.pause(performance.now()));
+timeInput.addEventListener("change", () => {
+  const time = fromClockTime(timeInput.value);
+  if (time !== null) replayClock.seek(time, performance.now());
 });
+
+function animationFrame(wallMilliseconds: number): void {
+  renderTime(replayClock.currentTime(wallMilliseconds));
+  requestAnimationFrame(animationFrame);
+}
+
+requestAnimationFrame(animationFrame);
