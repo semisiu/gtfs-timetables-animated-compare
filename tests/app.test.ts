@@ -3,9 +3,11 @@ import { renderApp } from "../src/app";
 import { matchStopsToShape, resolveActiveServiceIds } from "../scripts/import-gtfs.mjs";
 
 describe("scheduled replay view", () => {
-  it("shows the scheduled replay label and fixed test time control", () => {
+  it("shows the replay time, timeline, and five-minute jump controls", () => {
     expect(renderApp()).toContain("<h1>Scheduled replay</h1>");
-    expect(renderApp()).toContain('id="test-time"');
+    expect(renderApp()).toContain('id="replay-timeline"');
+    expect(renderApp()).toContain('id="jump-back"');
+    expect(renderApp()).toContain('id="jump-forward"');
   });
 });
 
