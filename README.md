@@ -17,6 +17,23 @@ npm run dev
 
 Open the local URL printed by Vite (usually `http://localhost:5173`). The starter page displays the **Public Transport Timetable Player** title.
 
+## Offline GTFS fixture import
+
+Import the bundled fixture and print its stop times and shape points as JSON:
+
+```sh
+npm run import:gtfs
+```
+
+Pass a different local GTFS directory as the first argument when needed:
+
+```sh
+npm run import:gtfs -- ./path/to/feed
+```
+
+The importer requires `stop_times.txt` and `shapes.txt`, orders stop times by
+trip and stop sequence, and orders shape points by shape and point sequence.
+
 ## Tests and production build
 
 Run the test suite:

@@ -12,8 +12,8 @@ if (!app) {
 app.innerHTML = renderApp();
 
 const map = L.map("map", {
-  center: [20, 0],
-  zoom: 2,
+  center: [53.010278, 18.604167],
+  zoom: 14,
   zoomControl: true,
   attributionControl: true,
 });
