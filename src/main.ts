@@ -40,14 +40,21 @@ for (const stop of preparedTrip.stops) {
   }).bindTooltip(stop.name).addTo(map);
 }
 
-const testTimeInput = document.querySelector<HTMLInputElement>("#test-time");
-if (!testTimeInput) throw new Error("Test time input was not rendered");
+const timeline = document.querySelector<HTMLInputElement>("#replay-timeline");
+const replayTimeDisplay = document.querySelector<HTMLOutputElement>("#replay-time");
 const playButton = document.querySelector<HTMLButtonElement>("#play-replay");
 const pauseButton = document.querySelector<HTMLButtonElement>("#pause-replay");
-if (!playButton || !pauseButton) throw new Error("Playback controls were not rendered");
-const timeInput = testTimeInput;
+const jumpBackButton = document.querySelector<HTMLButtonElement>("#jump-back");
+const jumpForwardButton = document.querySelector<HTMLButtonElement>("#jump-forward");
+if (!timeline || !replayTimeDisplay || !playButton || !pauseButton || !jumpBackButton || !jumpForwardButton) {
+  throw new Error("Replay controls were not rendered");
+}
+const timelineInput = timeline;
+const timeDisplay = replayTimeDisplay;
 const playControl = playButton;
 const pauseControl = pauseButton;
+const jumpBackControl = jumpBackButton;
+const jumpForwardControl = jumpForwardButton;
 
 function toClockTime(seconds: number): string {
   const hours = Math.floor(seconds / 3600).toString().padStart(2, "0");
@@ -56,17 +63,14 @@ function toClockTime(seconds: number): string {
   return `${hours}:${minutes}:${remainingSeconds}`;
 }
 
-function fromClockTime(value: string): number | null {
-  const match = /^(\d{2,}):([0-5]\d):([0-5]\d)$/.exec(value);
-  if (!match) return null;
-  return Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]);
-}
-
-timeInput.value = toClockTime(FIXED_TEST_TIME_SECONDS);
+const tripStart = preparedTrip.stops[0].departureSeconds;
+const tripEnd = preparedTrip.stops.at(-1)!.arrivalSeconds;
+timelineInput.min = String(tripStart);
+timelineInput.max = String(tripEnd);
 const replayClock = new ReplayClock(
   FIXED_TEST_TIME_SECONDS,
-  preparedTrip.stops[0].departureSeconds,
-  preparedTrip.stops.at(-1)!.arrivalSeconds,
+  tripStart,
+  tripEnd,
 );
 let vehicleMarker: L.CircleMarker | undefined;
 
@@ -92,9 +96,10 @@ function updateVehicle(time: number): void {
 
 function renderTime(time: number): void {
   updateVehicle(time);
-  const displayTime = toClockTime(Math.floor(time));
-  if (document.activeElement !== timeInput && timeInput.value !== displayTime) {
-    timeInput.value = displayTime;
+  const displayTime = Math.floor(time);
+  timeDisplay.value = toClockTime(displayTime);
+  if (document.activeElement !== timelineInput && timelineInput.value !== String(displayTime)) {
+    timelineInput.value = String(displayTime);
   }
   playControl.disabled = replayClock.isPlaying;
   pauseControl.disabled = !replayClock.isPlaying;
@@ -102,10 +107,20 @@ function renderTime(time: number): void {
 
 playControl.addEventListener("click", () => replayClock.play(performance.now()));
 pauseControl.addEventListener("click", () => replayClock.pause(performance.now()));
-timeInput.addEventListener("change", () => {
-  const time = fromClockTime(timeInput.value);
-  if (time !== null) replayClock.seek(time, performance.now());
+timelineInput.addEventListener("input", () => {
+  const now = performance.now();
+  replayClock.seek(Number(timelineInput.value), now);
+  renderTime(replayClock.currentTime(now));
 });
+
+function jumpBy(seconds: number): void {
+  const now = performance.now();
+  replayClock.seek(replayClock.currentTime(now) + seconds, now);
+  renderTime(replayClock.currentTime(now));
+}
+
+jumpBackControl.addEventListener("click", () => jumpBy(-300));
+jumpForwardControl.addEventListener("click", () => jumpBy(300));
 
 function animationFrame(wallMilliseconds: number): void {
   renderTime(replayClock.currentTime(wallMilliseconds));

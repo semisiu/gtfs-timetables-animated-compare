@@ -57,22 +57,32 @@ h1 {
   line-height: 1.05;
 }
 
-.test-time-label {
+.replay-time {
+  margin: 1rem 0 0;
+  color: #52616c;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.replay-time output {
+  margin-left: 0.35rem;
+  color: #17212b;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-label {
   display: block;
-  margin-top: 1rem;
+  margin-top: 0.8rem;
   color: #52616c;
   font-size: 0.82rem;
   font-weight: 650;
 }
 
-.test-time {
+.replay-timeline {
+  display: block;
+  width: 100%;
   margin-top: 0.35rem;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid #cbd4d8;
-  border-radius: 0.4rem;
-  color: inherit;
-  background: #fff;
-  font: inherit;
+  accent-color: #16745a;
 }
 
 .playback-controls {
@@ -95,6 +105,24 @@ h1 {
 .playback-controls button:disabled {
   background: #8e9b96;
   cursor: default;
+}
+
+.jump-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.jump-controls button {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #cbd4d8;
+  border-radius: 0.4rem;
+  color: #24333b;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
 }
 
 .map .leaflet-control-attribution {

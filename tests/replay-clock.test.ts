@@ -28,4 +28,26 @@ describe("ReplayClock", () => {
     expect(evaluatePreparedTripAt(preparedTrip, clock.currentTime(9_000)).vehicle)
       .toEqual(evaluatePreparedTripAt(preparedTrip, FIXED_TEST_TIME_SECONDS + 30).vehicle);
   });
+
+  it("clamps seeks and five-minute jumps to the loaded trip range", () => {
+    const clock = new ReplayClock(FIXED_TEST_TIME_SECONDS, 54_060, 56_160);
+    clock.seek(54_060 - 300, 0);
+    expect(clock.currentTime(0)).toBe(54_060);
+
+    clock.seek(54_060 + 300, 0);
+    expect(clock.currentTime(0)).toBe(54_360);
+
+    clock.seek(56_160 + 300, 0);
+    expect(clock.currentTime(0)).toBe(56_160);
+  });
+
+  it("restores the same marker position when seeking back to the same timestamp", () => {
+    const clock = new ReplayClock(FIXED_TEST_TIME_SECONDS, 54_060, 56_160);
+    const expected = evaluatePreparedTripAt(preparedTrip, FIXED_TEST_TIME_SECONDS).vehicle;
+
+    clock.seek(FIXED_TEST_TIME_SECONDS + 45, 0);
+    clock.seek(FIXED_TEST_TIME_SECONDS, 100);
+
+    expect(evaluatePreparedTripAt(preparedTrip, clock.currentTime(100)).vehicle).toEqual(expected);
+  });
 });
