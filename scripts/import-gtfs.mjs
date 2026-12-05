@@ -100,10 +100,65 @@ export function resolveActiveServiceIds(serviceDate, calendars = [], calendarDat
   return [...active].sort();
 }
 
+/** Match ordered stop rows to a shape, returning shape distance and point index. */
+export function matchStopsToShape(stopRows, shapePoints) {
+  if (!shapePoints.length) return [];
+  const numeric = (value) => value !== undefined && value !== null && value !== "" && Number.isFinite(Number(value));
+  const shapeDistances = shapePoints.map((point) => Number(point.shape_dist_traveled));
+  const distancesValid = shapePoints.every((point) => numeric(point.shape_dist_traveled)) &&
+    shapeDistances.every(Number.isFinite) &&
+    shapeDistances.every((distance, index) => index === 0 || distance >= shapeDistances[index - 1]);
+  const stopDistances = stopRows.map((stop) => Number(stop.shape_dist_traveled));
+  const stopDistancesValid = stopRows.every((stop) => numeric(stop.shape_dist_traveled)) &&
+    stopDistances.every((distance, index) => Number.isFinite(distance) &&
+      distance >= shapeDistances[0] && distance <= shapeDistances.at(-1) &&
+      (index === 0 || distance >= stopDistances[index - 1]));
+
+  if (distancesValid && stopDistancesValid) {
+    return stopRows.map((stop, index) => {
+      let pointIndex = shapeDistances.findIndex((distance) => distance >= stopDistances[index]);
+      if (pointIndex < 0) pointIndex = shapeDistances.length - 1;
+      return { ...stop, matchedShapeDistance: stopDistances[index], matchedShapePointIndex: pointIndex };
+    });
+  }
+
+  const matched = [];
+  let firstSegment = 0;
+  for (const stop of stopRows) {
+    const lat = Number(stop.stop_lat);
+    const lon = Number(stop.stop_lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+      matched.push({ ...stop, matchedShapeDistance: null, matchedShapePointIndex: null });
+      continue;
+    }
+    let bestIndex = firstSegment;
+    let bestDistance = Infinity;
+    for (let segment = firstSegment; segment < shapePoints.length; segment += 1) {
+      const pointLat = Number(shapePoints[segment].shape_pt_lat);
+      const pointLon = Number(shapePoints[segment].shape_pt_lon);
+      const distance = (pointLat - lat) ** 2 + (pointLon - lon) ** 2;
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        bestIndex = segment;
+      }
+    }
+    firstSegment = bestIndex;
+    const suppliedDistance = Number(shapePoints[bestIndex].shape_dist_traveled);
+    matched.push({
+      ...stop,
+      matchedShapeDistance: Number.isFinite(suppliedDistance) ? suppliedDistance : bestIndex,
+      matchedShapePointIndex: bestIndex,
+    });
+  }
+  return matched;
+}
+
 export async function importGtfs(feedDir) {
-  const [stopTimes, shapePoints] = await Promise.all([
+  const [stopTimes, shapePoints, trips, stops] = await Promise.all([
     readTable(feedDir, "stop_times.txt", ["stop_id", "stop_sequence"]),
     readTable(feedDir, "shapes.txt", ["shape_id", "shape_pt_sequence"]),
+    readTable(feedDir, "trips.txt", ["trip_id", "shape_id"]),
+    readTable(feedDir, "stops.txt", ["stop_id", "stop_lat", "stop_lon"]),
   ]);
 
   stopTimes.sort((a, b) =>
@@ -115,7 +170,30 @@ export async function importGtfs(feedDir) {
     Number(a.shape_pt_sequence) - Number(b.shape_pt_sequence),
   );
 
-  return { stopTimes, shapePoints };
+  const tripsById = new Map(trips.map((trip) => [trip.trip_id, trip]));
+  const stopsById = new Map(stops.map((stop) => [stop.stop_id, stop]));
+  const pointsByShapeId = new Map();
+  for (const point of shapePoints) {
+    const points = pointsByShapeId.get(point.shape_id) ?? [];
+    points.push(point);
+    pointsByShapeId.set(point.shape_id, points);
+  }
+  const stopRowsByTrip = new Map();
+  for (const stopTime of stopTimes) {
+    const rows = stopRowsByTrip.get(stopTime.trip_id) ?? [];
+    const stop = stopsById.get(stopTime.stop_id);
+    rows.push({ ...stopTime, stop_lat: stop?.stop_lat, stop_lon: stop?.stop_lon });
+    stopRowsByTrip.set(stopTime.trip_id, rows);
+  }
+  const matchedStopTimes = [];
+  for (const [tripId, rows] of stopRowsByTrip) {
+    const shapeId = tripsById.get(tripId)?.shape_id;
+    const points = pointsByShapeId.get(shapeId);
+    if (!points?.length) matchedStopTimes.push(...rows);
+    else matchedStopTimes.push(...matchStopsToShape(rows, points));
+  }
+
+  return { stopTimes: matchedStopTimes, shapePoints };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
