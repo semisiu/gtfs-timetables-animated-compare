@@ -125,6 +125,42 @@ h1 {
   cursor: pointer;
 }
 
+.speed-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  margin-top: 0.8rem;
+  color: #52616c;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.speed-controls select,
+.speed-controls input {
+  min-width: 0;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid #cbd4d8;
+  border-radius: 0.35rem;
+  color: #24333b;
+  background: #fff;
+  font: inherit;
+}
+
+.speed-controls #custom-speed-wrap {
+  grid-column: 1 / -1;
+}
+
+.speed-controls #custom-speed {
+  width: 7rem;
+  margin-left: 0.35rem;
+}
+
+.speed-controls output {
+  color: #17212b;
+  font-variant-numeric: tabular-nums;
+}
+
 .map .leaflet-control-attribution {
   background: rgb(255 255 255 / 88%);
 }

@@ -4,6 +4,7 @@ export class ReplayClock {
   private anchorTimeSeconds: number;
   private anchorWallMilliseconds = 0;
   private playing = false;
+  private speed = 1;
 
   constructor(
     initialTimeSeconds: number,
@@ -18,9 +19,13 @@ export class ReplayClock {
     return this.playing;
   }
 
+  get playbackSpeed(): number {
+    return this.speed;
+  }
+
   currentTime(wallMilliseconds: number): number {
     if (!this.playing) return this.timeSeconds;
-    const time = this.anchorTimeSeconds + (wallMilliseconds - this.anchorWallMilliseconds) / 1000;
+    const time = this.anchorTimeSeconds + (wallMilliseconds - this.anchorWallMilliseconds) / 1000 * this.speed;
     if (time >= this.endTimeSeconds) {
       this.timeSeconds = this.endTimeSeconds;
       this.anchorTimeSeconds = this.timeSeconds;
@@ -49,6 +54,17 @@ export class ReplayClock {
     this.timeSeconds = this.clamp(timeSeconds);
     this.anchorTimeSeconds = this.timeSeconds;
     this.anchorWallMilliseconds = wallMilliseconds;
+  }
+
+  setSpeed(speed: number, wallMilliseconds: number): void {
+    if (!Number.isFinite(speed) || speed <= 0) {
+      throw new RangeError("Playback speed must be a positive finite number");
+    }
+    const currentTime = this.currentTime(wallMilliseconds);
+    this.timeSeconds = currentTime;
+    this.anchorTimeSeconds = currentTime;
+    this.anchorWallMilliseconds = wallMilliseconds;
+    this.speed = speed;
   }
 
   private clamp(timeSeconds: number): number {
