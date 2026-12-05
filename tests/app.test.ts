@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderApp } from "../src/app";
-import { resolveActiveServiceIds } from "../scripts/import-gtfs.mjs";
+import { matchStopsToShape, resolveActiveServiceIds } from "../scripts/import-gtfs.mjs";
 
 describe("welcome page", () => {
   it("shows the public transport timetable player title", () => {
@@ -32,5 +32,38 @@ describe("resolveActiveServiceIds", () => {
     expect(resolveActiveServiceIds("20261205", [], [
       { service_id: "event", date: "20261205", exception_type: "1" },
     ])).toEqual(["event"]);
+  });
+});
+
+describe("matchStopsToShape", () => {
+  it("uses valid stop and shape distances for the curved fixture", () => {
+    const shape = [
+      { shape_pt_lat: "52.000", shape_pt_lon: "21.000", shape_dist_traveled: "0" },
+      { shape_pt_lat: "52.005", shape_pt_lon: "21.005", shape_dist_traveled: "1" },
+      { shape_pt_lat: "52.010", shape_pt_lon: "21.010", shape_dist_traveled: "2" },
+      { shape_pt_lat: "52.015", shape_pt_lon: "21.005", shape_dist_traveled: "3" },
+      { shape_pt_lat: "52.020", shape_pt_lon: "21.000", shape_dist_traveled: "4" },
+    ];
+    const stops = [
+      { stop_id: "a", shape_dist_traveled: "0" },
+      { stop_id: "b", shape_dist_traveled: "2" },
+      { stop_id: "c", shape_dist_traveled: "4" },
+    ];
+    expect(matchStopsToShape(stops, shape).map((stop) => stop.matchedShapeDistance)).toEqual([0, 2, 4]);
+  });
+
+  it("keeps later loop stops on later shape segments when matching by position", () => {
+    const shape = [
+      { shape_pt_lat: "0", shape_pt_lon: "0" },
+      { shape_pt_lat: "0", shape_pt_lon: "1" },
+      { shape_pt_lat: "1", shape_pt_lon: "1" },
+      { shape_pt_lat: "0", shape_pt_lon: "0" },
+    ];
+    const stops = [
+      { stop_lat: "0", stop_lon: "0" },
+      { stop_lat: "1", stop_lon: "1" },
+      { stop_lat: "0", stop_lon: "0" },
+    ];
+    expect(matchStopsToShape(stops, shape).map((stop) => stop.matchedShapePointIndex)).toEqual([0, 2, 3]);
   });
 });
