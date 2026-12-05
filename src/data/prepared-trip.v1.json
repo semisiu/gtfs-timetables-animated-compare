@@ -2,68 +2,1583 @@
   "schemaVersion": 1,
   "serviceDate": "2026-12-04",
   "trip": {
-    "tripId": "trip-1",
-    "routeId": "curve-line",
-    "serviceId": "weekday",
-    "shapeId": "curve-shape"
+    "tripId": "112001",
+    "routeId": "1_26",
+    "serviceId": "110425",
+    "shapeId": "1"
   },
   "stops": [
     {
-      "stopId": "stop-a",
-      "name": "Start",
+      "stopId": "59002",
+      "name": "Uniwersytet",
       "sequence": 1,
-      "arrivalSeconds": 28800,
-      "departureSeconds": 28800,
+      "arrivalSeconds": 54060,
+      "departureSeconds": 54060,
       "shapeDistance": 0,
-      "lat": 52,
-      "lon": 21
+      "lat": 53.0222360096332,
+      "lon": 18.5658994317055
     },
     {
-      "stopId": "stop-b",
-      "name": "Middle",
+      "stopId": "46802",
+      "name": "Szosa Okrężna",
       "sequence": 2,
-      "arrivalSeconds": 29100,
-      "departureSeconds": 29280,
-      "shapeDistance": 2,
-      "lat": 52.01,
-      "lon": 21.01
+      "arrivalSeconds": 54180,
+      "departureSeconds": 54180,
+      "shapeDistance": 23,
+      "lat": 53.019045,
+      "lon": 18.566613
     },
     {
-      "stopId": "stop-c",
-      "name": "End",
+      "stopId": "06602",
+      "name": "Aula UMK",
       "sequence": 3,
-      "arrivalSeconds": 29580,
-      "departureSeconds": 29580,
-      "shapeDistance": 4,
-      "lat": 52.02,
-      "lon": 21
+      "arrivalSeconds": 54240,
+      "departureSeconds": 54240,
+      "shapeDistance": 30,
+      "lat": 53.017413,
+      "lon": 18.57064
+    },
+    {
+      "stopId": "06402",
+      "name": "Akademiki",
+      "sequence": 4,
+      "arrivalSeconds": 54300,
+      "departureSeconds": 54300,
+      "shapeDistance": 39,
+      "lat": 53.0173456315718,
+      "lon": 18.5752522945404
+    },
+    {
+      "stopId": "31102",
+      "name": "Od Nowa",
+      "sequence": 5,
+      "arrivalSeconds": 54420,
+      "departureSeconds": 54420,
+      "shapeDistance": 54,
+      "lat": 53.0190317532642,
+      "lon": 18.5821589827538
+    },
+    {
+      "stopId": "30902",
+      "name": "Św. Józefa",
+      "sequence": 6,
+      "arrivalSeconds": 54480,
+      "departureSeconds": 54480,
+      "shapeDistance": 63,
+      "lat": 53.022427,
+      "lon": 18.584022
+    },
+    {
+      "stopId": "35802",
+      "name": "Szpital Bielany",
+      "sequence": 7,
+      "arrivalSeconds": 54600,
+      "departureSeconds": 54600,
+      "shapeDistance": 75,
+      "lat": 53.027555,
+      "lon": 18.585507
+    },
+    {
+      "stopId": "35902",
+      "name": "Boboli",
+      "sequence": 8,
+      "arrivalSeconds": 54720,
+      "departureSeconds": 54720,
+      "shapeDistance": 87,
+      "lat": 53.028269,
+      "lon": 18.593491
+    },
+    {
+      "stopId": "36102",
+      "name": "Lecha",
+      "sequence": 9,
+      "arrivalSeconds": 54840,
+      "departureSeconds": 54840,
+      "shapeDistance": 93,
+      "lat": 53.0284357151316,
+      "lon": 18.5996013879776
+    },
+    {
+      "stopId": "46401",
+      "name": "Lotników",
+      "sequence": 10,
+      "arrivalSeconds": 54900,
+      "departureSeconds": 54900,
+      "shapeDistance": 112,
+      "lat": 53.028695,
+      "lon": 18.608163
+    },
+    {
+      "stopId": "64101",
+      "name": "Sczanieckiego",
+      "sequence": 11,
+      "arrivalSeconds": 55020,
+      "departureSeconds": 55020,
+      "shapeDistance": 122,
+      "lat": 53.026755,
+      "lon": 18.610926
+    },
+    {
+      "stopId": "07001",
+      "name": "Kościuszki",
+      "sequence": 12,
+      "arrivalSeconds": 55080,
+      "departureSeconds": 55080,
+      "shapeDistance": 126,
+      "lat": 53.024514,
+      "lon": 18.611238
+    },
+    {
+      "stopId": "08601",
+      "name": "Świętopełka",
+      "sequence": 13,
+      "arrivalSeconds": 55260,
+      "departureSeconds": 55260,
+      "shapeDistance": 139,
+      "lat": 53.0235637863107,
+      "lon": 18.6186718940735
+    },
+    {
+      "stopId": "35401",
+      "name": "Dworzec Wschodni",
+      "sequence": 14,
+      "arrivalSeconds": 55440,
+      "departureSeconds": 55440,
+      "shapeDistance": 149,
+      "lat": 53.0239219402142,
+      "lon": 18.6345505714417
+    },
+    {
+      "stopId": "35601",
+      "name": "Plac Daszyńskiego II",
+      "sequence": 15,
+      "arrivalSeconds": 55560,
+      "departureSeconds": 55560,
+      "shapeDistance": 162,
+      "lat": 53.02207,
+      "lon": 18.645982
+    },
+    {
+      "stopId": "15303",
+      "name": "Plac Daszyńskiego",
+      "sequence": 16,
+      "arrivalSeconds": 55680,
+      "departureSeconds": 55680,
+      "shapeDistance": 174,
+      "lat": 53.0213179967599,
+      "lon": 18.649930357933
+    },
+    {
+      "stopId": "48205",
+      "name": "Rydygiera",
+      "sequence": 17,
+      "arrivalSeconds": 55800,
+      "departureSeconds": 55800,
+      "shapeDistance": 187,
+      "lat": 53.023781,
+      "lon": 18.658275
+    },
+    {
+      "stopId": "17901",
+      "name": "Rubinkowo Centrum",
+      "sequence": 18,
+      "arrivalSeconds": 55860,
+      "departureSeconds": 55860,
+      "shapeDistance": 204,
+      "lat": 53.02842,
+      "lon": 18.657672
+    },
+    {
+      "stopId": "05801",
+      "name": "Manhattan",
+      "sequence": 19,
+      "arrivalSeconds": 55980,
+      "departureSeconds": 55980,
+      "shapeDistance": 227,
+      "lat": 53.0277017345724,
+      "lon": 18.6670964956284
+    },
+    {
+      "stopId": "06001",
+      "name": "Przybyłów",
+      "sequence": 20,
+      "arrivalSeconds": 56040,
+      "departureSeconds": 56040,
+      "shapeDistance": 248,
+      "lat": 53.028643,
+      "lon": 18.672823
+    },
+    {
+      "stopId": "06200",
+      "name": "Rubinkowo P&R",
+      "sequence": 21,
+      "arrivalSeconds": 56160,
+      "departureSeconds": 56160,
+      "shapeDistance": 271,
+      "lat": 53.027585183763,
+      "lon": 18.6788640171289
     }
   ],
   "shape": [
     {
-      "lat": 52,
-      "lon": 21,
-      "distance": 0
+      "lat": 53.0222360096332,
+      "lon": 18.5658994317055,
+      "distance": null
     },
     {
-      "lat": 52.005,
-      "lon": 21.005,
-      "distance": 1
+      "lat": 53.0222505298907,
+      "lon": 18.5653924942017,
+      "distance": null
     },
     {
-      "lat": 52.01,
-      "lon": 21.01,
-      "distance": 2
+      "lat": 53.0222698902266,
+      "lon": 18.564909696579,
+      "distance": null
     },
     {
-      "lat": 52.015,
-      "lon": 21.005,
-      "distance": 3
+      "lat": 53.0222731169484,
+      "lon": 18.5648050904274,
+      "distance": null
     },
     {
-      "lat": 52.02,
-      "lon": 21,
-      "distance": 4
+      "lat": 53.0222747303092,
+      "lon": 18.5647433996201,
+      "distance": null
+    },
+    {
+      "lat": 53.0216100205482,
+      "lon": 18.5646307468414,
+      "distance": null
+    },
+    {
+      "lat": 53.0211776310311,
+      "lon": 18.564547598362,
+      "distance": null
+    },
+    {
+      "lat": 53.0210243575873,
+      "lon": 18.5644295811653,
+      "distance": null
+    },
+    {
+      "lat": 53.0203725360181,
+      "lon": 18.5637885332108,
+      "distance": null
+    },
+    {
+      "lat": 53.0203322002014,
+      "lon": 18.5637040436268,
+      "distance": null
+    },
+    {
+      "lat": 53.0203249397503,
+      "lon": 18.5636128485203,
+      "distance": null
+    },
+    {
+      "lat": 53.0203088054104,
+      "lon": 18.5635297000408,
+      "distance": null
+    },
+    {
+      "lat": 53.0202749232768,
+      "lon": 18.5634814202785,
+      "distance": null
+    },
+    {
+      "lat": 53.0202273269014,
+      "lon": 18.5634452104568,
+      "distance": null
+    },
+    {
+      "lat": 53.0201813439126,
+      "lon": 18.5634331405163,
+      "distance": null
+    },
+    {
+      "lat": 53.0201329407136,
+      "lon": 18.5634492337704,
+      "distance": null
+    },
+    {
+      "lat": 53.0200877643454,
+      "lon": 18.5635243356228,
+      "distance": null
+    },
+    {
+      "lat": 53.0200579156477,
+      "lon": 18.5638140141964,
+      "distance": null
+    },
+    {
+      "lat": 53.019953041681,
+      "lon": 18.5643035173416,
+      "distance": null
+    },
+    {
+      "lat": 53.0197239315133,
+      "lon": 18.5649526119232,
+      "distance": null
+    },
+    {
+      "lat": 53.019457710424,
+      "lon": 18.5657304525375,
+      "distance": null
+    },
+    {
+      "lat": 53.0192640940545,
+      "lon": 18.5662266612053,
+      "distance": null
+    },
+    {
+      "lat": 53.0191487305546,
+      "lon": 18.5665015876293,
+      "distance": null
+    },
+    {
+      "lat": 53.019045,
+      "lon": 18.566613,
+      "distance": null
+    },
+    {
+      "lat": 53.0190430476371,
+      "lon": 18.5667523741722,
+      "distance": null
+    },
+    {
+      "lat": 53.0188365214939,
+      "lon": 18.5672780871391,
+      "distance": null
+    },
+    {
+      "lat": 53.0186332213562,
+      "lon": 18.5677488148212,
+      "distance": null
+    },
+    {
+      "lat": 53.0184525093184,
+      "lon": 18.5681283473969,
+      "distance": null
+    },
+    {
+      "lat": 53.0177699918484,
+      "lon": 18.5697215795517,
+      "distance": null
+    },
+    {
+      "lat": 53.0175440971636,
+      "lon": 18.570317029953,
+      "distance": null
+    },
+    {
+      "lat": 53.017413,
+      "lon": 18.57064,
+      "distance": null
+    },
+    {
+      "lat": 53.0174408306281,
+      "lon": 18.5708266496658,
+      "distance": null
+    },
+    {
+      "lat": 53.0174053326995,
+      "lon": 18.5711646080017,
+      "distance": null
+    },
+    {
+      "lat": 53.0174037191565,
+      "lon": 18.5713577270508,
+      "distance": null
+    },
+    {
+      "lat": 53.0173940378979,
+      "lon": 18.5716286301613,
+      "distance": null
+    },
+    {
+      "lat": 53.0174029123851,
+      "lon": 18.5725110769272,
+      "distance": null
+    },
+    {
+      "lat": 53.0174037191565,
+      "lon": 18.5734391212463,
+      "distance": null
+    },
+    {
+      "lat": 53.0174069462423,
+      "lon": 18.574452996254,
+      "distance": null
+    },
+    {
+      "lat": 53.0174069462423,
+      "lon": 18.5749626159668,
+      "distance": null
+    },
+    {
+      "lat": 53.0173456315718,
+      "lon": 18.5752522945404,
+      "distance": null
+    },
+    {
+      "lat": 53.0173908108111,
+      "lon": 18.5754615068436,
+      "distance": null
+    },
+    {
+      "lat": 53.0174142071844,
+      "lon": 18.5756224393845,
+      "distance": null
+    },
+    {
+      "lat": 53.0174230816674,
+      "lon": 18.5763265192509,
+      "distance": null
+    },
+    {
+      "lat": 53.0174456712525,
+      "lon": 18.5767489671707,
+      "distance": null
+    },
+    {
+      "lat": 53.0175037587026,
+      "lon": 18.5771030187607,
+      "distance": null
+    },
+    {
+      "lat": 53.0176199333683,
+      "lon": 18.5774892568588,
+      "distance": null
+    },
+    {
+      "lat": 53.0179232768539,
+      "lon": 18.5782939195633,
+      "distance": null
+    },
+    {
+      "lat": 53.0181104451747,
+      "lon": 18.578782081604,
+      "distance": null
+    },
+    {
+      "lat": 53.0181975749782,
+      "lon": 18.5790932178497,
+      "distance": null
+    },
+    {
+      "lat": 53.0183072937396,
+      "lon": 18.5794740915298,
+      "distance": null
+    },
+    {
+      "lat": 53.0183960366514,
+      "lon": 18.58004540205,
+      "distance": null
+    },
+    {
+      "lat": 53.0184815523756,
+      "lon": 18.5804826021194,
+      "distance": null
+    },
+    {
+      "lat": 53.0187752088549,
+      "lon": 18.5813194513321,
+      "distance": null
+    },
+    {
+      "lat": 53.0189543060561,
+      "lon": 18.581834435463,
+      "distance": null
+    },
+    {
+      "lat": 53.0190317532642,
+      "lon": 18.5821589827538,
+      "distance": null
+    },
+    {
+      "lat": 53.0191543777261,
+      "lon": 18.5823681950569,
+      "distance": null
+    },
+    {
+      "lat": 53.0193318598826,
+      "lon": 18.5827651619911,
+      "distance": null
+    },
+    {
+      "lat": 53.0194076929451,
+      "lon": 18.5828778147697,
+      "distance": null
+    },
+    {
+      "lat": 53.0195109547732,
+      "lon": 18.5829502344131,
+      "distance": null
+    },
+    {
+      "lat": 53.0196642335937,
+      "lon": 18.5829904675484,
+      "distance": null
+    },
+    {
+      "lat": 53.0206145501263,
+      "lon": 18.5833203792572,
+      "distance": null
+    },
+    {
+      "lat": 53.0215261244136,
+      "lon": 18.5836315155029,
+      "distance": null
+    },
+    {
+      "lat": 53.0220778998454,
+      "lon": 18.5838058590889,
+      "distance": null
+    },
+    {
+      "lat": 53.022427,
+      "lon": 18.584022,
+      "distance": null
+    },
+    {
+      "lat": 53.0225409340161,
+      "lon": 18.5839775204659,
+      "distance": null
+    },
+    {
+      "lat": 53.0228797363582,
+      "lon": 18.5840928554535,
+      "distance": null
+    },
+    {
+      "lat": 53.0234427876984,
+      "lon": 18.5842886567116,
+      "distance": null
+    },
+    {
+      "lat": 53.0237428636342,
+      "lon": 18.584369122982,
+      "distance": null
+    },
+    {
+      "lat": 53.0240122848734,
+      "lon": 18.5844254493713,
+      "distance": null
+    },
+    {
+      "lat": 53.0249479862865,
+      "lon": 18.58453810215,
+      "distance": null
+    },
+    {
+      "lat": 53.0250092901533,
+      "lon": 18.5845662653446,
+      "distance": null
+    },
+    {
+      "lat": 53.0262901983908,
+      "lon": 18.5851174592972,
+      "distance": null
+    },
+    {
+      "lat": 53.0269580624102,
+      "lon": 18.5854232311249,
+      "distance": null
+    },
+    {
+      "lat": 53.0271758419198,
+      "lon": 18.5854688286781,
+      "distance": null
+    },
+    {
+      "lat": 53.0274404022152,
+      "lon": 18.58543664217,
+      "distance": null
+    },
+    {
+      "lat": 53.027555,
+      "lon": 18.585507,
+      "distance": null
+    },
+    {
+      "lat": 53.0277065740456,
+      "lon": 18.5853937268257,
+      "distance": null
+    },
+    {
+      "lat": 53.027906605128,
+      "lon": 18.5853937268257,
+      "distance": null
+    },
+    {
+      "lat": 53.028226814244,
+      "lon": 18.5854232311249,
+      "distance": null
+    },
+    {
+      "lat": 53.0282389127786,
+      "lon": 18.5855278372765,
+      "distance": null
+    },
+    {
+      "lat": 53.0282372996409,
+      "lon": 18.5856485366821,
+      "distance": null
+    },
+    {
+      "lat": 53.0282356865031,
+      "lon": 18.5888873040676,
+      "distance": null
+    },
+    {
+      "lat": 53.0282405259163,
+      "lon": 18.5894948244095,
+      "distance": null
+    },
+    {
+      "lat": 53.028236493072,
+      "lon": 18.5908842086792,
+      "distance": null
+    },
+    {
+      "lat": 53.0282348799342,
+      "lon": 18.5911832749844,
+      "distance": null
+    },
+    {
+      "lat": 53.0282679492478,
+      "lon": 18.5924077033997,
+      "distance": null
+    },
+    {
+      "lat": 53.0282727886575,
+      "lon": 18.5927215218544,
+      "distance": null
+    },
+    {
+      "lat": 53.028269,
+      "lon": 18.593491,
+      "distance": null
+    },
+    {
+      "lat": 53.0283002119685,
+      "lon": 18.5936146974564,
+      "distance": null
+    },
+    {
+      "lat": 53.028321182724,
+      "lon": 18.5942503809929,
+      "distance": null
+    },
+    {
+      "lat": 53.0283840949292,
+      "lon": 18.5962647199631,
+      "distance": null
+    },
+    {
+      "lat": 53.0284776565006,
+      "lon": 18.5990220308304,
+      "distance": null
+    },
+    {
+      "lat": 53.028472817114,
+      "lon": 18.5993492603302,
+      "distance": null
+    },
+    {
+      "lat": 53.0284357151316,
+      "lon": 18.5996013879776,
+      "distance": null
+    },
+    {
+      "lat": 53.0284792696294,
+      "lon": 18.5997730493546,
+      "distance": null
+    },
+    {
+      "lat": 53.0285026599896,
+      "lon": 18.5999621450901,
+      "distance": null
+    },
+    {
+      "lat": 53.0285131453194,
+      "lon": 18.6004918813705,
+      "distance": null
+    },
+    {
+      "lat": 53.0285429881672,
+      "lon": 18.6012952029705,
+      "distance": null
+    },
+    {
+      "lat": 53.0285462144198,
+      "lon": 18.6012925207615,
+      "distance": null
+    },
+    {
+      "lat": 53.0285091125006,
+      "lon": 18.601336106658,
+      "distance": null
+    },
+    {
+      "lat": 53.0284925779393,
+      "lon": 18.6013703048229,
+      "distance": null
+    },
+    {
+      "lat": 53.0284808827581,
+      "lon": 18.6014306545258,
+      "distance": null
+    },
+    {
+      "lat": 53.0284800761937,
+      "lon": 18.6014601588249,
+      "distance": null
+    },
+    {
+      "lat": 53.0284792696294,
+      "lon": 18.6014809459448,
+      "distance": null
+    },
+    {
+      "lat": 53.028486528708,
+      "lon": 18.6014997214079,
+      "distance": null
+    },
+    {
+      "lat": 53.0285030632716,
+      "lon": 18.6015339195728,
+      "distance": null
+    },
+    {
+      "lat": 53.0285163715742,
+      "lon": 18.6015486717224,
+      "distance": null
+    },
+    {
+      "lat": 53.0285325028446,
+      "lon": 18.6015647649765,
+      "distance": null
+    },
+    {
+      "lat": 53.0285514570797,
+      "lon": 18.6015835404396,
+      "distance": null
+    },
+    {
+      "lat": 53.0285808966197,
+      "lon": 18.6029407382011,
+      "distance": null
+    },
+    {
+      "lat": 53.0286389690781,
+      "lon": 18.6046680808067,
+      "distance": null
+    },
+    {
+      "lat": 53.0287260776191,
+      "lon": 18.6079162359238,
+      "distance": null
+    },
+    {
+      "lat": 53.028695,
+      "lon": 18.608163,
+      "distance": null
+    },
+    {
+      "lat": 53.0287518875234,
+      "lon": 18.6085814237595,
+      "distance": null
+    },
+    {
+      "lat": 53.0287680187057,
+      "lon": 18.6094799637794,
+      "distance": null
+    },
+    {
+      "lat": 53.0287776974123,
+      "lon": 18.6108264327049,
+      "distance": null
+    },
+    {
+      "lat": 53.0281840660613,
+      "lon": 18.6108827590942,
+      "distance": null
+    },
+    {
+      "lat": 53.027795297624,
+      "lon": 18.6108586192131,
+      "distance": null
+    },
+    {
+      "lat": 53.0275904265398,
+      "lon": 18.6107915639877,
+      "distance": null
+    },
+    {
+      "lat": 53.0273968466684,
+      "lon": 18.6107432842255,
+      "distance": null
+    },
+    {
+      "lat": 53.0272161713379,
+      "lon": 18.610834479332,
+      "distance": null
+    },
+    {
+      "lat": 53.0268935349369,
+      "lon": 18.6109632253647,
+      "distance": null
+    },
+    {
+      "lat": 53.026755,
+      "lon": 18.610926,
+      "distance": null
+    },
+    {
+      "lat": 53.0265192736882,
+      "lon": 18.6110866069794,
+      "distance": null
+    },
+    {
+      "lat": 53.0254706796193,
+      "lon": 18.6112368106842,
+      "distance": null
+    },
+    {
+      "lat": 53.024689863786,
+      "lon": 18.6113226413727,
+      "distance": null
+    },
+    {
+      "lat": 53.024514,
+      "lon": 18.611238,
+      "distance": null
+    },
+    {
+      "lat": 53.0242542785639,
+      "lon": 18.6113709211349,
+      "distance": null
+    },
+    {
+      "lat": 53.0239929253195,
+      "lon": 18.6114138364792,
+      "distance": null
+    },
+    {
+      "lat": 53.023350828526,
+      "lon": 18.6115157604218,
+      "distance": null
+    },
+    {
+      "lat": 53.0225732010204,
+      "lon": 18.6117142438889,
+      "distance": null
+    },
+    {
+      "lat": 53.0225344806123,
+      "lon": 18.6123204231262,
+      "distance": null
+    },
+    {
+      "lat": 53.0225344806123,
+      "lon": 18.6125349998474,
+      "distance": null
+    },
+    {
+      "lat": 53.0225635209216,
+      "lon": 18.6130338907242,
+      "distance": null
+    },
+    {
+      "lat": 53.0226216014817,
+      "lon": 18.6134201288223,
+      "distance": null
+    },
+    {
+      "lat": 53.0231507763161,
+      "lon": 18.615351319313,
+      "distance": null
+    },
+    {
+      "lat": 53.0231669095932,
+      "lon": 18.615528345108,
+      "distance": null
+    },
+    {
+      "lat": 53.0233605084481,
+      "lon": 18.6168801784515,
+      "distance": null
+    },
+    {
+      "lat": 53.023547653182,
+      "lon": 18.6182105541229,
+      "distance": null
+    },
+    {
+      "lat": 53.0235637863107,
+      "lon": 18.6186718940735,
+      "distance": null
+    },
+    {
+      "lat": 53.0237799696533,
+      "lon": 18.619841337204,
+      "distance": null
+    },
+    {
+      "lat": 53.0240961761732,
+      "lon": 18.6218369007111,
+      "distance": null
+    },
+    {
+      "lat": 53.0245608019565,
+      "lon": 18.6249804496765,
+      "distance": null
+    },
+    {
+      "lat": 53.0247866599047,
+      "lon": 18.6266756057739,
+      "distance": null
+    },
+    {
+      "lat": 53.0248253782913,
+      "lon": 18.6278450489044,
+      "distance": null
+    },
+    {
+      "lat": 53.024764074163,
+      "lon": 18.6287730932236,
+      "distance": null
+    },
+    {
+      "lat": 53.0242639582833,
+      "lon": 18.6326944828033,
+      "distance": null
+    },
+    {
+      "lat": 53.0241897470459,
+      "lon": 18.6332201957703,
+      "distance": null
+    },
+    {
+      "lat": 53.0241042426357,
+      "lon": 18.6338344216347,
+      "distance": null
+    },
+    {
+      "lat": 53.0239219402142,
+      "lon": 18.6345505714417,
+      "distance": null
+    },
+    {
+      "lat": 53.023933233307,
+      "lon": 18.6349448561668,
+      "distance": null
+    },
+    {
+      "lat": 53.0237831962621,
+      "lon": 18.6358407139778,
+      "distance": null
+    },
+    {
+      "lat": 53.0235815327453,
+      "lon": 18.6370986700058,
+      "distance": null
+    },
+    {
+      "lat": 53.0232524158613,
+      "lon": 18.6390137672424,
+      "distance": null
+    },
+    {
+      "lat": 53.0230701098399,
+      "lon": 18.6402475833893,
+      "distance": null
+    },
+    {
+      "lat": 53.0227716425666,
+      "lon": 18.6420178413391,
+      "distance": null
+    },
+    {
+      "lat": 53.0226345082622,
+      "lon": 18.6427956819534,
+      "distance": null
+    },
+    {
+      "lat": 53.0225280272076,
+      "lon": 18.6435949802399,
+      "distance": null
+    },
+    {
+      "lat": 53.0224570396918,
+      "lon": 18.6439114809036,
+      "distance": null
+    },
+    {
+      "lat": 53.0223553982726,
+      "lon": 18.6444318294525,
+      "distance": null
+    },
+    {
+      "lat": 53.022253756614,
+      "lon": 18.6451721191406,
+      "distance": null
+    },
+    {
+      "lat": 53.0221214607631,
+      "lon": 18.6459124088287,
+      "distance": null
+    },
+    {
+      "lat": 53.02207,
+      "lon": 18.645982,
+      "distance": null
+    },
+    {
+      "lat": 53.0220633795297,
+      "lon": 18.6461886763573,
+      "distance": null
+    },
+    {
+      "lat": 53.022018205183,
+      "lon": 18.6465239524841,
+      "distance": null
+    },
+    {
+      "lat": 53.0218439608311,
+      "lon": 18.6469316482544,
+      "distance": null
+    },
+    {
+      "lat": 53.0216826228407,
+      "lon": 18.647221326828,
+      "distance": null
+    },
+    {
+      "lat": 53.0213115431731,
+      "lon": 18.6476826667786,
+      "distance": null
+    },
+    {
+      "lat": 53.0212857288167,
+      "lon": 18.6478757858276,
+      "distance": null
+    },
+    {
+      "lat": 53.0212889556121,
+      "lon": 18.648127913475,
+      "distance": null
+    },
+    {
+      "lat": 53.0213018627913,
+      "lon": 18.6484444141388,
+      "distance": null
+    },
+    {
+      "lat": 53.0213341307224,
+      "lon": 18.6485999822617,
+      "distance": null
+    },
+    {
+      "lat": 53.0213502646789,
+      "lon": 18.6490774154663,
+      "distance": null
+    },
+    {
+      "lat": 53.0213599450499,
+      "lon": 18.649554848671,
+      "distance": null
+    },
+    {
+      "lat": 53.0213179967599,
+      "lon": 18.649930357933,
+      "distance": null
+    },
+    {
+      "lat": 53.021430934371,
+      "lon": 18.6502951383591,
+      "distance": null
+    },
+    {
+      "lat": 53.0216955299022,
+      "lon": 18.6518025398254,
+      "distance": null
+    },
+    {
+      "lat": 53.0220278854041,
+      "lon": 18.6536425352097,
+      "distance": null
+    },
+    {
+      "lat": 53.02220535574,
+      "lon": 18.6549836397171,
+      "distance": null
+    },
+    {
+      "lat": 53.0224150924684,
+      "lon": 18.656587600708,
+      "distance": null
+    },
+    {
+      "lat": 53.0225957879091,
+      "lon": 18.658202290535,
+      "distance": null
+    },
+    {
+      "lat": 53.0226506417324,
+      "lon": 18.6585026979446,
+      "distance": null
+    },
+    {
+      "lat": 53.0227442157406,
+      "lon": 18.6589908599854,
+      "distance": null
+    },
+    {
+      "lat": 53.0228377895459,
+      "lon": 18.6590552330017,
+      "distance": null
+    },
+    {
+      "lat": 53.0229571765199,
+      "lon": 18.6590445041656,
+      "distance": null
+    },
+    {
+      "lat": 53.023128189718,
+      "lon": 18.6589640378952,
+      "distance": null
+    },
+    {
+      "lat": 53.023250802537,
+      "lon": 18.6588352918625,
+      "distance": null
+    },
+    {
+      "lat": 53.023781,
+      "lon": 18.658275,
+      "distance": null
+    },
+    {
+      "lat": 53.0239961519124,
+      "lon": 18.6579287052155,
+      "distance": null
+    },
+    {
+      "lat": 53.0246124267346,
+      "lon": 18.657129406929,
+      "distance": null
+    },
+    {
+      "lat": 53.0256029651992,
+      "lon": 18.6559385061264,
+      "distance": null
+    },
+    {
+      "lat": 53.0258707615946,
+      "lon": 18.6557668447495,
+      "distance": null
+    },
+    {
+      "lat": 53.0260708011908,
+      "lon": 18.6557239294052,
+      "distance": null
+    },
+    {
+      "lat": 53.0263063304938,
+      "lon": 18.6558097600937,
+      "distance": null
+    },
+    {
+      "lat": 53.0266870463737,
+      "lon": 18.6559277772903,
+      "distance": null
+    },
+    {
+      "lat": 53.0270967961508,
+      "lon": 18.6560618877411,
+      "distance": null
+    },
+    {
+      "lat": 53.0279178971775,
+      "lon": 18.6563569307327,
+      "distance": null
+    },
+    {
+      "lat": 53.0281969711775,
+      "lon": 18.6565661430359,
+      "distance": null
+    },
+    {
+      "lat": 53.0282582704269,
+      "lon": 18.6566707491875,
+      "distance": null
+    },
+    {
+      "lat": 53.0283147301849,
+      "lon": 18.6568236351013,
+      "distance": null
+    },
+    {
+      "lat": 53.0283582848048,
+      "lon": 18.6570274829865,
+      "distance": null
+    },
+    {
+      "lat": 53.0284107116038,
+      "lon": 18.6572031676769,
+      "distance": null
+    },
+    {
+      "lat": 53.028433295436,
+      "lon": 18.6573520302773,
+      "distance": null
+    },
+    {
+      "lat": 53.0284155509974,
+      "lon": 18.65757599473,
+      "distance": null
+    },
+    {
+      "lat": 53.02842,
+      "lon": 18.657672,
+      "distance": null
+    },
+    {
+      "lat": 53.0284679777268,
+      "lon": 18.6579179763794,
+      "distance": null
+    },
+    {
+      "lat": 53.0284970140418,
+      "lon": 18.6580708622932,
+      "distance": null
+    },
+    {
+      "lat": 53.0285631522418,
+      "lon": 18.6582358181477,
+      "distance": null
+    },
+    {
+      "lat": 53.0286615527908,
+      "lon": 18.6589546501637,
+      "distance": null
+    },
+    {
+      "lat": 53.0287551137604,
+      "lon": 18.6595809459686,
+      "distance": null
+    },
+    {
+      "lat": 53.0288260909122,
+      "lon": 18.6601388454437,
+      "distance": null
+    },
+    {
+      "lat": 53.0288777105856,
+      "lon": 18.6605948209763,
+      "distance": null
+    },
+    {
+      "lat": 53.0288744843579,
+      "lon": 18.6609917879105,
+      "distance": null
+    },
+    {
+      "lat": 53.0288147991004,
+      "lon": 18.6613619327545,
+      "distance": null
+    },
+    {
+      "lat": 53.0287405956922,
+      "lon": 18.661622107029,
+      "distance": null
+    },
+    {
+      "lat": 53.0286421953235,
+      "lon": 18.6618635058403,
+      "distance": null
+    },
+    {
+      "lat": 53.0284857221438,
+      "lon": 18.662174642086,
+      "distance": null
+    },
+    {
+      "lat": 53.0281066352827,
+      "lon": 18.6628183722496,
+      "distance": null
+    },
+    {
+      "lat": 53.0278372396158,
+      "lon": 18.6632770299912,
+      "distance": null
+    },
+    {
+      "lat": 53.0276823766743,
+      "lon": 18.6635452508926,
+      "distance": null
+    },
+    {
+      "lat": 53.0274726655549,
+      "lon": 18.6638349294662,
+      "distance": null
+    },
+    {
+      "lat": 53.027382328143,
+      "lon": 18.6640575528145,
+      "distance": null
+    },
+    {
+      "lat": 53.0273307066799,
+      "lon": 18.6644384264946,
+      "distance": null
+    },
+    {
+      "lat": 53.0273710359533,
+      "lon": 18.6647763848305,
+      "distance": null
+    },
+    {
+      "lat": 53.0274775050537,
+      "lon": 18.665406703949,
+      "distance": null
+    },
+    {
+      "lat": 53.0276420476921,
+      "lon": 18.6663883924484,
+      "distance": null
+    },
+    {
+      "lat": 53.027714639833,
+      "lon": 18.6669382452965,
+      "distance": null
+    },
+    {
+      "lat": 53.0277017345724,
+      "lon": 18.6670964956284,
+      "distance": null
+    },
+    {
+      "lat": 53.0277549687474,
+      "lon": 18.6672440171242,
+      "distance": null
+    },
+    {
+      "lat": 53.0278340133102,
+      "lon": 18.667576611042,
+      "distance": null
+    },
+    {
+      "lat": 53.0278936999248,
+      "lon": 18.6678153276443,
+      "distance": null
+    },
+    {
+      "lat": 53.0279598390501,
+      "lon": 18.6680245399475,
+      "distance": null
+    },
+    {
+      "lat": 53.0280695329853,
+      "lon": 18.6682042479515,
+      "distance": null
+    },
+    {
+      "lat": 53.0282227813984,
+      "lon": 18.6683651804924,
+      "distance": null
+    },
+    {
+      "lat": 53.0285679916183,
+      "lon": 18.6685529351234,
+      "distance": null
+    },
+    {
+      "lat": 53.0289680448655,
+      "lon": 18.6687245965004,
+      "distance": null
+    },
+    {
+      "lat": 53.0291011262724,
+      "lon": 18.6690102517605,
+      "distance": null
+    },
+    {
+      "lat": 53.029199525594,
+      "lon": 18.6693803966045,
+      "distance": null
+    },
+    {
+      "lat": 53.0292487251706,
+      "lon": 18.6696365475655,
+      "distance": null
+    },
+    {
+      "lat": 53.0293793860689,
+      "lon": 18.6704090237617,
+      "distance": null
+    },
+    {
+      "lat": 53.0294116479582,
+      "lon": 18.6707684397697,
+      "distance": null
+    },
+    {
+      "lat": 53.0294422967306,
+      "lon": 18.6711198091507,
+      "distance": null
+    },
+    {
+      "lat": 53.0294342312663,
+      "lon": 18.6712458729744,
+      "distance": null
+    },
+    {
+      "lat": 53.029413261052,
+      "lon": 18.6714148521423,
+      "distance": null
+    },
+    {
+      "lat": 53.0293963235638,
+      "lon": 18.6714517325163,
+      "distance": null
+    },
+    {
+      "lat": 53.0291858142266,
+      "lon": 18.6719486117363,
+      "distance": null
+    },
+    {
+      "lat": 53.0289357826444,
+      "lon": 18.672434091568,
+      "distance": null
+    },
+    {
+      "lat": 53.0287938285849,
+      "lon": 18.6726674437523,
+      "distance": null
+    },
+    {
+      "lat": 53.028643,
+      "lon": 18.672823,
+      "distance": null
+    },
+    {
+      "lat": 53.0286099328587,
+      "lon": 18.6729973554611,
+      "distance": null
+    },
+    {
+      "lat": 53.0283728030017,
+      "lon": 18.6733996868134,
+      "distance": null
+    },
+    {
+      "lat": 53.0280872775663,
+      "lon": 18.6738958954811,
+      "distance": null
+    },
+    {
+      "lat": 53.0280324306561,
+      "lon": 18.6740380525589,
+      "distance": null
+    },
+    {
+      "lat": 53.0280162991986,
+      "lon": 18.6741346120834,
+      "distance": null
+    },
+    {
+      "lat": 53.0280162991986,
+      "lon": 18.6743974685669,
+      "distance": null
+    },
+    {
+      "lat": 53.0281276061323,
+      "lon": 18.6749285459518,
+      "distance": null
+    },
+    {
+      "lat": 53.0286067066109,
+      "lon": 18.677661716938,
+      "distance": null
+    },
+    {
+      "lat": 53.0286825233706,
+      "lon": 18.6782719194889,
+      "distance": null
+    },
+    {
+      "lat": 53.0286518740583,
+      "lon": 18.6784905195236,
+      "distance": null
+    },
+    {
+      "lat": 53.0285615391162,
+      "lon": 18.6787104606628,
+      "distance": null
+    },
+    {
+      "lat": 53.0283486060042,
+      "lon": 18.6791396141052,
+      "distance": null
+    },
+    {
+      "lat": 53.0279549996053,
+      "lon": 18.6797833442688,
+      "distance": null
+    },
+    {
+      "lat": 53.0278735355372,
+      "lon": 18.6798651516438,
+      "distance": null
+    },
+    {
+      "lat": 53.0278610336122,
+      "lon": 18.6797652393579,
+      "distance": null
+    },
+    {
+      "lat": 53.0278158653366,
+      "lon": 18.6796646565199,
+      "distance": null
+    },
+    {
+      "lat": 53.0277985239325,
+      "lon": 18.6795929074287,
+      "distance": null
+    },
+    {
+      "lat": 53.0277561786142,
+      "lon": 18.679456114769,
+      "distance": null
+    },
+    {
+      "lat": 53.0277227056189,
+      "lon": 18.6794440448284,
+      "distance": null
+    },
+    {
+      "lat": 53.0276747141706,
+      "lon": 18.6794239282608,
+      "distance": null
+    },
+    {
+      "lat": 53.0276670516655,
+      "lon": 18.6793984472752,
+      "distance": null
+    },
+    {
+      "lat": 53.0276101877694,
+      "lon": 18.6790712177753,
+      "distance": null
+    },
+    {
+      "lat": 53.027585183763,
+      "lon": 18.6788640171289,
+      "distance": null
     }
   ]
 }
